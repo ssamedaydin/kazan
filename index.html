@@ -61,6 +61,8 @@ button,input,select{font:inherit;color:inherit}
 .top{display:flex;align-items:center;gap:12px;padding:12px 28px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .top .org{font-weight:600}
 .top .org span{color:var(--muted);font-weight:400}
+.btn.sadebtn{background:var(--accent-soft);border-color:transparent;color:var(--accent);font-weight:600}
+.btn.sadebtn:hover{border-color:var(--accent)}
 .datebar{margin-left:auto;display:flex;align-items:center;gap:6px}
 .datebar b{min-width:220px;text-align:center;font-weight:600}
 #scroll{flex:1;min-height:0;overflow-y:auto;padding:28px 28px 56px}
@@ -211,6 +213,7 @@ dialog .body{padding:20px;overflow-y:auto}
   .burger{display:inline-flex}
   .top{padding:10px 14px;gap:8px}
   .top .org span{display:none}
+  .sadebtn{margin-left:auto}
   .datebar{margin-left:0;width:100%;justify-content:space-between}
   .datebar b{min-width:0;flex:1;font-size:13.5px}
   #scroll{padding:16px 14px 100px}
@@ -292,6 +295,7 @@ dialog .body{padding:20px;overflow-y:auto}
     <div class="top">
       <button class="btn sm burger" data-act="menu" aria-label="Menüyü aç">☰</button>
       <div class="org">Demo Yemek Üretim <span>· Merkez Mutfak · örnek verilerle çalışır</span></div>
+      <a class="btn sm sadebtn" id="sadeBtn" href="https://ssamedaydin.github.io/kazan/sade.html#sade"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8"/></svg><span>Sade görünüm</span></a>
       <div class="datebar">
         <button class="btn sm" data-act="day" data-n="-1" aria-label="Önceki gün">‹</button>
         <b id="dlabel"></b>
@@ -905,6 +909,7 @@ document.addEventListener('input',ev=>{const el=ev.target.closest('[data-in]');i
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||!ev.target.classList||!ev.target.classList.contains('adet'))return;const a=[...document.querySelectorAll('input.adet')],i=a.indexOf(ev.target),nx=(a[i+1]||a[0]).id;ev.target.blur();const e=document.getElementById(nx);if(e){e.focus();e.select()}});
 $('#dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')ev.target.close()});
 document.addEventListener('submit',ev=>{if(ev.target.id==='waform'){ev.preventDefault();waLogin()}});
+(()=>{const b=document.getElementById('sadeBtn');if(b&&location.hostname.endsWith('github.io'))b.setAttribute('href','sade.html#sade');else if(b){b.target='_blank';b.rel='noopener'}})();
 window.addEventListener('hashchange',route);
 route();
 </script>
