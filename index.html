@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kazan Catering ERP Demo</title>
+<script>try{var t=localStorage.getItem("kazanTema");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -213,6 +214,7 @@ dialog .body{padding:20px;overflow-y:auto}
   .burger{display:inline-flex}
   .top{padding:10px 14px;gap:8px}
   .top .org span{display:none}
+  .top .org{display:none}
   .sadebtn{margin-left:auto}
   .datebar{margin-left:0;width:100%;justify-content:space-between}
   .datebar b{min-width:0;flex:1;font-size:13.5px}
@@ -296,6 +298,7 @@ dialog .body{padding:20px;overflow-y:auto}
       <button class="btn sm burger" data-act="menu" aria-label="Menüyü aç">☰</button>
       <div class="org">Demo Yemek Üretim <span>· Merkez Mutfak · örnek verilerle çalışır</span></div>
       <a class="btn sm sadebtn" id="sadeBtn" href="https://ssamedaydin.github.io/kazan/sade.html#sade"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8"/></svg><span>Sade görünüm</span></a>
+      <button class="btn sm ico temaBtn" type="button" data-act="tema" aria-label="Koyu temaya geç"></button>
       <div class="datebar">
         <button class="btn sm" data-act="day" data-n="-1" aria-label="Önceki gün">‹</button>
         <b id="dlabel"></b>
@@ -791,6 +794,11 @@ P.wa=()=>{
   <div class="card" style="align-self:start">${ch('chat','Son gelen mesajlar')}<ul class="list">${WA.msgs.map(m=>`<li style="align-items:flex-start"><span style="min-width:0"><span style="min-width:0"><b>${esc(m.ad||'+'+m.telefon)}</b><br><span class="small" style="overflow-wrap:anywhere">${esc(m.metin||'('+m.tur+')')}</span></span></span><span class="small muted" style="white-space:nowrap">${waZaman(m.created_at)}</span></li>`).join('')||'<li class="muted">Henüz mesaj yok.</li>'}</ul></div></div>`;
 };
 
+
+/* tema: açık / koyu, iki görünümde ortak */
+function temaSimdi(){const t=document.documentElement.getAttribute('data-theme');if(t==='light'||t==='dark')return t;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+function temaCiz(){const k=temaSimdi()==='dark';document.querySelectorAll('.temaBtn').forEach(b=>{b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(k?'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4':'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z')+'"/></svg>';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç');b.title=k?'Açık tema':'Koyu tema'})}
+function temaDegistir(){const y=temaSimdi()==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',y);try{localStorage.setItem('kazanTema',y)}catch(e){}temaCiz()}
 /* ---------- çizim ---------- */
 function drawNav(){
   $('#side').innerHTML=`<div class="brand">Kazan<small>Catering ERP · demo</small></div>`+NAV.map(g=>`<h6>${g[0]}</h6>`+g[1].map(x=>`<a href="#${x[0]}" class="${S.page===x[0]?'on':''}">${ic(x[2])}${x[1]}</a>`).join('')).join('');
@@ -825,6 +833,7 @@ function makeDrafts(){const ay=fmtD(S.date,{month:'long',year:'numeric'}),d0=S.d
 const hesapSel=`<label>Hesap<select id="mh"><option>Banka</option><option>Kasa</option></select></label>`;
 const ACT={
   menu:()=>$('#side').classList.toggle('open'),
+  tema:()=>temaDegistir(),
   close:()=>$('#dlg').close(),
   day:e=>{S.date=addDays(S.date,+e.n);render()},
   today:()=>{S.date=TODAY;render()},
@@ -910,6 +919,7 @@ document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||!ev.target.classLi
 $('#dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')ev.target.close()});
 document.addEventListener('submit',ev=>{if(ev.target.id==='waform'){ev.preventDefault();waLogin()}});
 (()=>{const b=document.getElementById('sadeBtn');if(b&&location.hostname.endsWith('github.io'))b.setAttribute('href','sade.html#sade');else if(b){b.target='_blank';b.rel='noopener'}})();
+temaCiz();
 window.addEventListener('hashchange',route);
 route();
 </script>
